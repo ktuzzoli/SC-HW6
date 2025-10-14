@@ -38,9 +38,11 @@ test_that("make_true_seqs respects num_nonzero_per_site", {
 })
 
 
+test_that("make_true_seqs works for all-zero columns", {
+  n_snps <- 4
+  n_seqs <- 5
+  num_ones <- rep(0, n_snps)
+  result <- make_true_seqs(n_snps, n_seqs, num_ones)
+  expect_true(all(result == 0))
+})
 
-n_snps <- 4
-n_seqs <- 5
-num_ones <- rep(0, n_snps)
-result <- make_true_seqs(n_snps, n_seqs, num_ones)
-expect_true(all(result == 0))
